@@ -1,0 +1,223 @@
+[
+  {
+    "type": "end-of-call-report",
+    "endedReason": "assistant-ended-call",
+    "durationSeconds": 74,
+    "startedAt": "2026-12-20T15:00:00Z",
+    "call": {
+      "id": "call-001"
+    },
+    "analysis": {
+      "summary": "Order status check, resolved.",
+      "successEvaluation": "true"
+    },
+    "artifact": {
+      "messages": [
+        {
+          "role": "bot",
+          "message": "Thanks for calling Maple and Co. This is Ava. How can I help today?"
+        },
+        {
+          "role": "user",
+          "message": "where's my order"
+        },
+        {
+          "role": "bot",
+          "message": "What's the order number?"
+        },
+        {
+          "role": "user",
+          "message": "MC 1042, zip 89101"
+        },
+        {
+          "role": "bot",
+          "message": "It shipped with UPS and arrives December 29."
+        },
+        {
+          "role": "tool_calls",
+          "toolCalls": [
+            {
+              "id": "tc",
+              "type": "function",
+              "function": {
+                "name": "lookup_order",
+                "arguments": "{}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "end-of-call-report",
+    "endedReason": "customer-ended-call",
+    "durationSeconds": 12,
+    "startedAt": "2026-12-20T15:00:00Z",
+    "call": {
+      "id": "call-002"
+    },
+    "analysis": {
+      "summary": "Caller hung up early.",
+      "successEvaluation": "false"
+    },
+    "artifact": {
+      "messages": [
+        {
+          "role": "bot",
+          "message": "Thanks for calling Maple and Co. This is Ava. How can I help today?"
+        },
+        {
+          "role": "user",
+          "message": "hello?"
+        },
+        {
+          "role": "bot",
+          "message": "Sorry, could you repeat that?"
+        }
+      ]
+    }
+  },
+  {
+    "type": "end-of-call-report",
+    "endedReason": "assistant-forwarded-call",
+    "durationSeconds": 141,
+    "startedAt": "2026-12-20T15:00:00Z",
+    "call": {
+      "id": "call-003"
+    },
+    "analysis": {
+      "summary": "Double charge, transferred.",
+      "successEvaluation": "true"
+    },
+    "artifact": {
+      "messages": [
+        {
+          "role": "bot",
+          "message": "Thanks for calling Maple and Co. This is Ava. How can I help today?"
+        },
+        {
+          "role": "user",
+          "message": "I was charged twice"
+        },
+        {
+          "role": "bot",
+          "message": "I'm sorry about that, connecting you to billing now."
+        },
+        {
+          "role": "tool_calls",
+          "toolCalls": [
+            {
+              "id": "tc",
+              "type": "function",
+              "function": {
+                "name": "transferCall",
+                "arguments": "{}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "end-of-call-report",
+    "endedReason": "customer-ended-call",
+    "durationSeconds": 203,
+    "startedAt": "2026-12-20T15:00:00Z",
+    "call": {
+      "id": "call-004"
+    },
+    "analysis": {
+      "summary": "Return outside window; caller frustrated.",
+      "successEvaluation": "false"
+    },
+    "artifact": {
+      "messages": [
+        {
+          "role": "bot",
+          "message": "Thanks for calling Maple and Co. This is Ava. How can I help today?"
+        },
+        {
+          "role": "user",
+          "message": "return my order M C oh eight seven one"
+        },
+        {
+          "role": "bot",
+          "message": "Sorry, I didn't catch that, could you repeat it?"
+        },
+        {
+          "role": "user",
+          "message": "M C 0871"
+        },
+        {
+          "role": "bot",
+          "message": "Sorry, could you say that again?"
+        },
+        {
+          "role": "user",
+          "message": "zero eight seven one"
+        },
+        {
+          "role": "bot",
+          "message": "Thanks. Unfortunately that order is outside of our thirty day return window, which means I'm not able to process a return for it today, but there are a few other things I may be able to help you with if you'd like to hear about them."
+        },
+        {
+          "role": "tool_calls",
+          "toolCalls": [
+            {
+              "id": "tc",
+              "type": "function",
+              "function": {
+                "name": "start_return",
+                "arguments": "{}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "end-of-call-report",
+    "endedReason": "assistant-ended-call",
+    "durationSeconds": 58,
+    "startedAt": "2026-12-20T15:00:00Z",
+    "call": {
+      "id": "call-005"
+    },
+    "analysis": {
+      "summary": "Shipping question answered.",
+      "successEvaluation": "true"
+    },
+    "artifact": {
+      "messages": [
+        {
+          "role": "bot",
+          "message": "Thanks for calling Maple and Co. This is Ava. How can I help today?"
+        },
+        {
+          "role": "user",
+          "message": "how long is shipping"
+        },
+        {
+          "role": "bot",
+          "message": "Standard shipping takes 3 to 6 business days."
+        },
+        {
+          "role": "tool_calls",
+          "toolCalls": [
+            {
+              "id": "tc",
+              "type": "function",
+              "function": {
+                "name": "get_policy",
+                "arguments": "{}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,19 @@
+[project]
+name = "vapi-support-agent"
+version = "0.1.0"
+description = "Vapi customer support voice agent: Python webhook, Twilio transfer, Make.com logging and a scored set of test calls"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "B904", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "evals", "build_assistant", "review_calls"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
